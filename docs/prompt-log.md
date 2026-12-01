@@ -32,11 +32,19 @@ their identities. Create a minimal `main` baseline, then make SDLC commits on
 not the target. Step 0 creates Copilot-native agent profiles and the orchestrator;
 Step 1 documents KAN-30's existing acceptance criteria.
 
+## P3: Step 0 setup
+
+**Outcome:** Added nine Copilot custom-agent profiles, the `/sdlc` prompt,
+repository Copilot instructions, the `sync-docs` skill, `PLAN.md`, and the agents
+overview. Bootstrapped `main` at `b953d7f`, then created and pushed
+`feature/KAN-30-doc-sync`. The reference Claude repository and its Atlassian
+resources were read-only throughout.
+
 ## Step tracker
 
 | Step | Result |
 |---|---|
-| 0 Setup | In progress |
+| 0 Setup | Done |
 | 1 Requirements | Pending |
 | 2 Architecture | Pending |
 | 3 Design review | Pending |

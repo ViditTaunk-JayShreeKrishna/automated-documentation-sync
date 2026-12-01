@@ -1,0 +1,47 @@
+# Prompt Log: Automated Documentation Sync (KAN-30)
+
+This log records the prompts, decisions, work, and verification for the Copilot
+Agentic SDLC. Complete it after every step; Step 8 must include the complete
+session prompt history. Do not include secrets or credentials.
+
+## P1: Replicate the Claude capstone with Copilot
+
+**Prompt (core request):**
+
+> Use the Claude capstone archive, Claude Confluence and Claude Jira as
+> read-only references. Rebuild the same eight-step Copilot Agentic SDLC in the
+> dedicated `automated-documentation-sync` repository, Jira KAN-30, and ADSASC
+> Confluence space. Do not change the Claude targets. Create corresponding
+> agents, documents, and cross-platform updates, and keep project commits on a
+> feature branch for a PR to `main`.
+
+**Outcome:** Read the reference archive and Claude's plan, agents, prompt log,
+step documents, code, tests, and Jira progress comments. No Claude resource was
+changed. Found a scope conflict between Claude's KAN-31 CLI story and the
+approved target KAN-30 story; paused for user clarification before editing.
+
+## P2: Scope and reset confirmation
+
+**User decision:** Use KAN-30 as-is and adapt the Claude process/artifact pattern
+to KAN-30's approved automated-synchronization requirements. Replace the KAN-30
+description and ADSASC home-page body with the selected scope while preserving
+their identities. Create a minimal `main` baseline, then make SDLC commits on
+`feature/KAN-30-doc-sync` and open a PR to `main`.
+
+**Outcome:** Confirmed the source story remains KAN-30; the KAN-31 CLI product is
+not the target. Step 0 creates Copilot-native agent profiles and the orchestrator;
+Step 1 documents KAN-30's existing acceptance criteria.
+
+## Step tracker
+
+| Step | Result |
+|---|---|
+| 0 Setup | In progress |
+| 1 Requirements | Pending |
+| 2 Architecture | Pending |
+| 3 Design review | Pending |
+| 4 Implementation plan | Pending |
+| 5 Implementation | Pending |
+| 6 Review | Pending |
+| 7 Verify | Pending |
+| 8 PR | Pending |

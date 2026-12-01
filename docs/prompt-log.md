@@ -126,7 +126,7 @@ and managed least-privilege publishing credentials were not verified.
 | 3 Design review | Done |
 | 4 Implementation plan | Done |
 | 5 Implementation | Done |
-| 6 Review | In progress |
+| 6 Review | Pending |
 | 7 Verify | Pending |
 | 8 PR | Pending |
 
@@ -145,3 +145,4 @@ protected-branch rules, and least-privilege managed credentials have not been
 verified. No live platform writes or credential values were used.
 
 Step 5 implementation is complete. Step 6 code review is the next approved gate.
+

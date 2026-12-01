@@ -53,9 +53,11 @@ open items remain blockers or risks, not claims of completed implementation.
 - The final test-quality correction made the preflight assertions target Jira
   and Confluence adapter methods directly and renamed a test to match the
   unconditional Confluence gate; all 85 tests still pass on both runtimes.
-- No credentials, live platform writes, commits, pushes, dependency downloads,
-  or deployment activation. Existing Step 5 evidence recorded 79 passing tests
-  on Python 3.14.10; this review reran the expanded suite on Python 3.12.
+- No credentials, live platform writes, dependency downloads, or deployment
+  activation were used during the review. The review deliverables are committed
+  and pushed to `feature/KAN-30-doc-sync`. Existing Step 5 evidence recorded
+  79 passing tests on Python 3.14.10; this review reran the expanded suite on
+  Python 3.12.
 
 ## Human reviewer checklist
 

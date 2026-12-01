@@ -59,5 +59,4 @@ authorization of Step 8 do not waive findings or approve publisher activation.
 **Disposition:** Not ready for production release or publisher activation.
 Keep the publisher disabled. No live product-document synchronization is
 claimed. The documentation and PR artifacts are preparation records, not an
-approval to publish or merge. If the PR is opened, target `main` and leave it
-unmerged.
+approval to publish or merge. PR #1 targets `main` and must remain unmerged.

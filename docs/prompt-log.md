@@ -204,8 +204,10 @@ Verified the change summary and claims against the branch diff,
 `documentation-report.md`. No product code was changed. Opened
 [PR #1](https://github.com/ViditTaunk-JayShreeKrishna/automated-documentation-sync/pull/1)
 from `feature/KAN-30-doc-sync` to `main`; it remains unmerged. The Step 8
-documents are being synchronized as Confluence drafts and the KAN-30 progress
-comment/read-back are pending before the final approval gate.
+documents were synchronized as Confluence drafts and read back. The ADSASC
+home tracker update failed HTML validation and remains unchanged; no further
+retry was made. KAN-30 comment `10055` records the successful draft-page
+read-backs and the home-tracker failure.
 
 **Test evidence:** The existing reports record 85 passing tests on supported
 Python 3.12.10 with `PYTHONPATH=src`, and 85 passing tests on Python 3.14.10

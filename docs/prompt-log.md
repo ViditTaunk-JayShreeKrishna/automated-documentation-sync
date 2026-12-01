@@ -127,8 +127,8 @@ and managed least-privilege publishing credentials were not verified.
 | 4 Implementation plan | Done |
 | 5 Implementation | Done |
 | 6 Review | Outcome accepted to proceed; changes required remains the verdict |
-| 7 Verify | Verification recorded; awaiting human approval |
-| 8 PR | Pending |
+| 7 Verify | Approved; Step 6 findings and Step 7 limitations retained |
+| 8 PR | PR #1 open to `main` (not merged); awaiting Project Owner approval |
 
 ## P11: Step 5 implementation
 
@@ -191,7 +191,7 @@ and KAN-30 before this **awaiting human approval** gate, then independently
 read back those writes. Step 8 remains pending. The P12 blocked status above
 describes the gate before this explicit acceptance, not the current gate.
 
-## P14: Step 7 approval and Step 8 PR-material preparation
+## P14: Step 7 approval and Step 8 PR preparation
 
 **User decision (2026-12-01):** “Approve Step 7 and proceed to Step 8 with
 limitations retained.” The Step 6 findings and Step 7 limitations remain open;
@@ -201,9 +201,11 @@ publisher activation is not authorized.
 `CHANGELOG.md`, and `release-report.md`; updated this tracker and prompt log.
 Verified the change summary and claims against the branch diff,
 `reviewer-checklist.md`, `validation-report.md`, and
-`documentation-report.md`. No product code was changed. The materials are
-being synchronized as Confluence drafts before the final approval gate; the
-intended PR target is `main` and it must remain unmerged.
+`documentation-report.md`. No product code was changed. Opened
+[PR #1](https://github.com/ViditTaunk-JayShreeKrishna/automated-documentation-sync/pull/1)
+from `feature/KAN-30-doc-sync` to `main`; it remains unmerged. The Step 8
+documents are being synchronized as Confluence drafts and the KAN-30 progress
+comment/read-back are pending before the final approval gate.
 
 **Test evidence:** The existing reports record 85 passing tests on supported
 Python 3.12.10 with `PYTHONPATH=src`, and 85 passing tests on Python 3.14.10

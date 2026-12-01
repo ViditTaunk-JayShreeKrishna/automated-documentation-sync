@@ -2,12 +2,13 @@
 
 ## Status
 
-**PR-material preparation only — not a release approval.** The Project Owner
+**PR open — not a release approval.** The Project Owner
 approved Step 7 and authorized Step 8 with Step 6 findings and Step 7
 limitations retained. PR materials were prepared on `feature/KAN-30-doc-sync`
 from starting HEAD `2be897e344e147dccd7d4558017d46292afe1d2d`. The intended PR
-target is `main`; the PR will remain unmerged. Step 8 documentation is subject
-to Project Owner approval and must remain a Confluence draft until approved.
+target is `main`; [PR #1](https://github.com/ViditTaunk-JayShreeKrishna/automated-documentation-sync/pull/1)
+is open and remains unmerged. Step 8 documentation is subject to Project Owner
+approval and must remain a Confluence draft until approved.
 
 ## Scope and included artifacts
 
@@ -37,8 +38,7 @@ does not signal approval or deployment.
 
 The Step 6 review verdict remains **changes required**. The Project Owner's
 acceptance of the Step 6 outcome to proceed to Step 7, approval of Step 7, and
-authorization of Step 8 preparation do not waive findings or approve publisher
-activation.
+authorization of Step 8 do not waive findings or approve publisher activation.
 
 - **FR-4/S4 blocker:** The complete publisher is not implemented: the publisher
   does not invoke a Confluence write. Successful authorized multi-platform

@@ -43,22 +43,33 @@ resources were read-only throughout.
 ## P4: Step 1 requirements
 
 **User decision:** Proceed with Step 1 and continue the remaining steps using
-the same human approval gate after each step.
+the same human approval gate after each step. The Project Owner approved the
+requirements draft and authorized proceeding to Step 2.
 
 **Outcome:** The requirements analyst copied the approved KAN-30 story into
 `docs/user-story.md` and drafted `requirements.md` with FR/NFR requirements,
 scope boundaries, six testable scenarios, and traceability to all five
 acceptance criteria. No product behavior was inferred beyond KAN-30. The
-requirements are awaiting Project Owner approval; the Confluence requirements
-page will remain a draft until approval.
+Project Owner approved the requirements; the Confluence requirements page is
+published as approved.
+
+## P5: Step 2 architecture
+
+**User decision:** Approve the Step 1 requirements and proceed with Step 2.
+
+**Outcome:** The architect produced `architecture.md` with a proposed
+event-driven GitHub Actions/Python design, platform adapters, approval gate,
+read-back verification, conflict handling, security boundaries, and FR/NFR
+traceability. Technology choices and unresolved decisions are presented for
+Project Owner review. The architecture is awaiting approval.
 
 ## Step tracker
 
 | Step | Result |
 |---|---|
 | 0 Setup | Done |
-| 1 Requirements | Awaiting approval |
-| 2 Architecture | Pending |
+| 1 Requirements | Done |
+| 2 Architecture | Awaiting approval |
 | 3 Design review | Pending |
 | 4 Implementation plan | Pending |
 | 5 Implementation | Pending |

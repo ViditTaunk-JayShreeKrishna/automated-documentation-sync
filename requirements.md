@@ -1,6 +1,6 @@
 # KAN-30 Requirements
 
-> Status: Draft — awaiting Project Owner approval.
+> Status: Approved by the Project Owner.
 
 ## Scope
 

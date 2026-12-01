@@ -127,7 +127,7 @@ and managed least-privilege publishing credentials were not verified.
 | 4 Implementation plan | Done |
 | 5 Implementation | Done |
 | 6 Review | Outcome accepted to proceed; changes required remains the verdict |
-| 7 Verify | Approved; Step 6 findings and Step 7 limitations retained |
+| 7 Verify | Approved; reports published; Step 6 findings and Step 7 limitations retained |
 | 8 PR | Completed; approved documents published; PR #1 open/unmerged; home tracker sync failed |
 
 ## P11: Step 5 implementation
@@ -230,4 +230,16 @@ complete, but this does not approve a production release, PR merge, or
 publisher activation. PR #1 remains open and unmerged. The ADSASC home tracker
 update failure remains unresolved and was not retried, so complete
 cross-platform synchronization must not be claimed.
+
+## P16: Publication of Step 6/7 reports and project trackers
+
+**User decision (2026-12-01):** The Project Owner explicitly approved publishing
+the current contents of `reviewer-checklist.md`, `documentation-report.md`,
+`validation-report.md`, `PLAN.md`, and this prompt log.
+
+**Outcome:** All five ADSASC pages were published and read back with current
+status. The approval does not waive the Step 6 **changes required** verdict or
+Step 7 limitations, authorize production release, merge PR #1, or enable the
+publisher. The ADSASC home tracker update remains failed and unchanged; full
+three-platform status synchronization is not claimed.
 

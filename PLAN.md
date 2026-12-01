@@ -51,18 +51,30 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 
 | # | Step | Deliverables | Git | Confluence | Status |
 |---:|---|---|---|---|---|
-| 0 | Setup | `PLAN.md`, Copilot agents, orchestrator prompt, sync skill | `main` baseline | Home, plan, agents overview | In progress |
-| 1 | Requirements | `requirements.md`, `docs/user-story.md` | feature branch | one page per document | Pending |
-| 2 | Architecture | `architecture.md`, diagram if useful | feature branch | one page per document | Pending |
-| 3 | Design review | `design-review.md`, updated architecture | feature branch | one page per document | Pending |
-| 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Pending |
-| 5 | Implementation | code and tests | feature branch | implementation summary | Pending |
-| 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Pending |
-| 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | one page per document | Pending |
-| 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | one page per document | Pending |
+| 0 | Setup | `PLAN.md`, Copilot agents, orchestrator prompt, sync skill | `main` baseline + feature branch | Home, plan, agents overview | Done |
+| 1 | Requirements | `requirements.md`, `docs/user-story.md` | feature branch | one page per document | Done |
+| 2 | Architecture | `architecture.md`, diagram if useful | feature branch | one page per document | Done |
+| 3 | Design review | `design-review.md`, updated architecture | feature branch | one page per document | Done |
+| 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Done |
+| 5 | Implementation | code and tests | feature branch | implementation summary | Done |
+| 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Outcome accepted to proceed; verdict remains changes required |
+| 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | Published review and verification reports | Approved by Project Owner; Step 6 findings and Step 7 limitations retained |
+| 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | Approved Step 8 pages and project trackers published | SDLC steps complete; PR #1 open/unmerged; home tracker sync failed |
 
-The orchestrator pauses for human approval after each completed step. Every
-step's files, tracker, and prompt-log outcome are synchronized before that gate.
+The orchestrator pauses for human approval after each completed step. The
+verifier did not commit, push, or write to external platforms while performing
+verification; the complete Step 7 deliverables were synchronized before the
+Project Owner's approval gate. Step 7 is approved, and Step 8 is authorized
+with its limitations retained. The Project Owner approved the Step 8 PR
+description, changelog, and release report as final documentation, and those
+pages are published. The Project Owner also explicitly approved publication of
+the Step 6/7 review and verification reports and the PLAN/prompt-log trackers;
+those five pages are published. All eight SDLC steps are complete; PR #1 remains
+open and unmerged. The home tracker update failed validation and remains
+unchanged; Jira records the failure. The Step 6 verdict remains **changes
+required**; its findings and Step 7 limitations are retained. The home tracker
+sync failure means the three-platform project status is not fully synchronized.
+No production release, merge, or publisher activation is approved.
 
 ## Initial repository layout
 

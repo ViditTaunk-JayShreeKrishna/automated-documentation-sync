@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "ignored_prefixes": ["src/", "tests/", ".github/workflows/"],
+  "outputs": [
+    "requirements.md",
+    "architecture.md",
+    "design-review.md",
+    "impl-plan.md"
+  ],
+  "relationships": [
+    {"source": "docs/user-story.md", "outputs": ["requirements.md"]},
+    {"source": "requirements.md", "outputs": ["architecture.md", "design-review.md", "impl-plan.md"]},
+    {"source": "architecture.md", "outputs": ["design-review.md", "impl-plan.md"]},
+    {"source": "design-review.md", "outputs": ["impl-plan.md"]}
+  ]
+}

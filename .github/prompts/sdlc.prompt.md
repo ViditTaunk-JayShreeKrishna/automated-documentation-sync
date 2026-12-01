@@ -27,7 +27,9 @@ For the requested step (or the first unfinished step in `PLAN.md`):
    independently read back the pushed GitHub files, Confluence pages, and Jira
    comment. If a platform write or verification fails, state exactly what failed
    and do not claim synchronization succeeded.
-7. Give a concise summary with links/results and STOP for human approval before
+7. Keep proposed requirements or changes to approved documentation as
+   Confluence drafts until the Project Owner approves that content. Give a
+   concise summary with links/results and STOP for human approval before
    starting the next step. Do not bypass this gate.
 
 For Step 8, finalize the prompt log, verify the five required PR sections and

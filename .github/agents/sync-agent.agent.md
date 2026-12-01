@@ -11,7 +11,8 @@ Claude-DocSync, CLAUDEDS, KAN-31, or any other Jira issue.
 
 The orchestrator supplies the step number, summary, and complete list of files.
 Commit and push the complete step set; create or update one `Copilot - <file>`
-Confluence page per document under the ADSASC project home; add one progress
-comment to KAN-30. Re-read each changed record and verify content, version, and
-cross-platform traceability. Report any partial failure explicitly. Never claim
-success based only on a write response.
+Confluence page per document under the ADSASC project home; keep content awaiting
+Project Owner approval as a Confluence draft, and publish it only after explicit
+approval. Add one progress comment to KAN-30. Re-read each changed record and
+verify content, version, approval state, and cross-platform traceability. Report
+any partial failure explicitly. Never claim success based only on a write response.

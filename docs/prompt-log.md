@@ -60,8 +60,30 @@ published as approved.
 **Outcome:** The architect produced `architecture.md` with a proposed
 event-driven GitHub Actions/Python design, platform adapters, approval gate,
 read-back verification, conflict handling, security boundaries, and FR/NFR
-traceability. Technology choices and unresolved decisions are presented for
-Project Owner review. The architecture is awaiting approval.
+traceability. Technology choices and unresolved deployment inputs were
+presented for Project Owner review.
+
+## P6: Step 2 architecture approval
+
+**User decision:** Approve the architecture proposal and proceed to Step 3
+design review.
+
+**Outcome:** The proposal was approved as input to the structured design
+review. This did not approve implementation or remove the need to configure
+deployment-specific authorization and runner settings.
+
+## P7: Step 3 design review
+
+**Outcome:** The design reviewer checked `architecture.md` against every
+approved functional and non-functional requirement. Accepted findings clarified
+the Project Owner approval signal, the read-only/post-merge workflow boundary,
+destination conflict controls, three-total-attempt retry interpretation,
+append-only Jira updates, deterministic proposal generation, mapping review,
+and required testability checks. An atomic cross-platform transaction was
+rejected as neither required nor feasible within the stated scope; partial
+outcomes must instead be reported and independently verified.
+
+The review and updated architecture are awaiting Project Owner approval.
 
 ## Step tracker
 
@@ -69,8 +91,8 @@ Project Owner review. The architecture is awaiting approval.
 |---|---|
 | 0 Setup | Done |
 | 1 Requirements | Done |
-| 2 Architecture | Awaiting approval |
-| 3 Design review | Pending |
+| 2 Architecture | Done |
+| 3 Design review | Awaiting approval |
 | 4 Implementation plan | Pending |
 | 5 Implementation | Pending |
 | 6 Review | Pending |

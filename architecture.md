@@ -1,6 +1,6 @@
 # Architecture: KAN-30 Documentation Synchronization
 
-> Status: Proposed — awaiting Project Owner approval.
+> Status: Reviewed for Step 3; this review and the architecture update await Project Owner approval before Step 4.
 
 ## Goals and boundaries
 
@@ -19,21 +19,22 @@ scope.
 
 | Concern | Recommendation | Rationale and status |
 |---|---|---|
-| Event handling and execution | GitHub Actions | Native repository events, auditable runs, and a natural pull-request approval boundary. Proposed; confirm trigger policy. |
+| Event handling and execution | GitHub Actions | Use a read-only pull-request workflow to prepare proposals; publish only from a post-merge workflow on protected `main`. Proposed; branch protection must enforce the configured Project Owner approval. |
 | Orchestration and adapters | Python 3.12 using the standard library for HTTPS/JSON initially | Small, readable integration layer without a runtime framework dependency. Proposed; confirm the runtime against repository and deployment constraints before implementation. |
-| Change and relationship metadata | Version-controlled mapping file, such as `docs/sync-map.yml` | Keeps source-to-document relationships reviewable with code and makes unknown mappings detectable. Proposed; ownership and schema need approval. |
-| Platform integration | GitHub, Jira, and Confluence REST APIs over HTTPS | Uses the platforms named by KAN-30; avoid adding an unrequested datastore or intermediary service. |
+| Change and relationship metadata | Version-controlled mapping file, such as `docs/sync-map.yml` | Keeps source-to-document relationships reviewable with code and makes unknown mappings detectable. Mapping changes use the same Project Owner approval gate as other documentation changes. |
+| Platform integration | GitHub, Jira KAN-30, and the existing ADSASC Requirements page (page `4882433`) over HTTPS | Uses only the destinations named by KAN-30; avoid adding an unrequested datastore or intermediary service. Jira updates are append-only progress comments; do not change issue status or replace its description. |
 | Durable state | Git history, platform versions, and workflow run metadata | These are already required records. No separate database is justified for the stated scope. |
-| Proposal generation | Pluggable generator; begin with deterministic transformations/templates, with any generated text treated only as a proposal | Avoids an unapproved runtime dependency on an AI service while preserving the human approval gate. The generator choice is unresolved. |
+| Proposal generation | Deterministic transformations/templates for the initial implementation | Produces reviewable proposals without introducing an unapproved generation service or allowing uncertain content to be guessed. Any future service requires a separately approved scope and data boundary. |
 
 These are recommendations, not approved implementation decisions.
 
 ## Components and responsibilities
 
-1. **Event receiver and orchestrator** — Start a least-privilege workflow for
-   relevant pull-request changes and, after approval and merge, for publishing
-   the approved revision. Associate work with the repository, event, and commit
-   SHA.
+1. **Event receiver and orchestrator** — Start a read-only workflow for
+   relevant pull-request changes and, after approval and merge to protected
+   `main`, a separate publishing workflow. Associate work with the repository,
+   event, and immutable commit SHA; serialize publishing runs for the same
+   source revision and destination.
 2. **Change and impact analyzer** — Inspect the change set and the
    version-controlled source-to-document mapping. Identify changed inputs and
    affected documentation outputs. Stop and request human review when a
@@ -41,17 +42,23 @@ These are recommendations, not approved implementation decisions.
 3. **Proposal builder** — Produce candidate Markdown changes with source
    references and a concise explanation. Keep proposed changes in a reviewable
    branch/pull request; do not mutate approved external records before approval.
-4. **Project Owner approval gate** — Require approval by the configured Project
-   Owner before a candidate can be merged and published. The identity and exact
-   approval signal must be configured; an ordinary workflow success is not
-   approval.
+   Use deterministic transformations/templates initially.
+4. **Project Owner approval gate** — Require approval from the configured
+   Project Owner account or group before a candidate can be merged and
+   published. Enforce this through protected-branch review rules; an ordinary
+   workflow success is not approval. Configure the actual identity/group and
+   branch rule before enabling publishing.
 5. **Destination adapters** — Apply only the approved revision to versioned
-   GitHub Markdown, the central KAN-30 tracking record, and the configured
-   existing ADSASC Requirements page. The Jira adapter should append traceable
-   progress rather than replace unrelated issue content.
-6. **Conflict guard** — Compare the proposal's source revision and expected
-   destination versions with the latest records before writing. Stop on a
-   conflict instead of overwriting newer approved content.
+   GitHub Markdown, the central KAN-30 tracking record, and the existing ADSASC
+   Requirements page (`4882433`). Jira synchronization appends a progress
+   comment containing the source commit marker; it does not change issue
+   status or replace the description.
+6. **Conflict guard** — Confirm the approved source SHA is still the revision
+   being published. Use Git ancestry/expected-base checks for GitHub and
+   Confluence's page version for optimistic updates. Jira is append-only:
+   serialize runs for the same source SHA and check for its marker before
+   adding a comment. Stop and report conflicts rather than overwriting newer
+   approved content.
 7. **Read-back verifier and reporter** — Fetch each destination independently,
    compare it with the approved revision and required traceability, and report
    complete or partial synchronization. Report success only when every required
@@ -62,13 +69,13 @@ These are recommendations, not approved implementation decisions.
 ```mermaid
 flowchart TD
     A[Repository artefact change] --> B[GitHub Actions event]
-    B --> C[Change and impact analyzer]
+    B --> C[Read-only change and impact analyzer]
     C -->|Mapping resolved| D[Proposal builder]
     C -->|Unknown or ambiguous| H[Human review required]
     D --> E[Reviewable GitHub pull request]
     E --> F{Project Owner approval}
     F -->|Not approved| G[Keep proposal unpublished]
-    F -->|Approved and merged| I[Conflict guard]
+    F -->|Approved and merged to protected main| I[Conflict guard]
     I -->|Conflict| H
     I -->|No conflict| J[GitHub Markdown]
     I -->|No conflict| K[Jira KAN-30 tracking]
@@ -82,19 +89,22 @@ flowchart TD
 
 ### Processing sequence
 
-1. Validate the event and derive its immutable source commit. Ignore unrelated
-   paths according to the reviewed mapping.
+1. Validate the event and derive its immutable source commit. For pull-request
+   events, use read-only permissions, do not expose secrets, and do not execute
+   untrusted pull-request code. Ignore unrelated paths according to the
+   reviewed mapping.
 2. Resolve changed inputs to documentation outputs. If the mapping is missing,
    ambiguous, or inconsistent with the repository, stop before generating an
    authoritative update and request human review.
 3. Generate a candidate diff and references to its source changes. Present the
    candidate for Project Owner approval; no approved external document is
    published at this stage.
-4. After the approved candidate is merged, re-read each destination and compare
-   it with the proposal's expected base/version. Do not write if a destination
-   has newer approved content.
+4. After the approved candidate is merged to protected `main`, re-read each
+   destination and compare it with the proposal's expected base/version. Do not
+   write if a destination has newer approved content.
 5. Apply the approved revision to the configured records. Use append-only Jira
-   progress comments with the source commit as an idempotency key.
+   progress comments with a stable source-commit marker; serialize matching
+   publishing runs and check for an existing marker before posting.
 6. Independently fetch every destination and verify content, version, and
    cross-platform traceability. If any target fails, report exactly which
    records succeeded and failed.
@@ -105,12 +115,14 @@ flowchart TD
   entries as untrusted input. Validate them before use; do not execute code
   supplied by an untrusted pull request in a workflow that has write
   credentials.
+- Keep pull-request analysis read-only and secret-free. Do not use a privileged
+  pull-request trigger to process untrusted code. Grant destination write
+  permissions only to the separate post-merge publishing job.
 - Keep credentials in protected GitHub Actions secrets or equivalent managed
   secret storage. Use separate, least-privilege tokens for the required GitHub,
   Jira, and Confluence operations; never place tokens in Markdown, workflow
   output, Jira comments, or logs.
-- Run proposal generation without write credentials. Grant destination write
-  access only to the post-approval publishing job.
+- Run proposal generation without write credentials.
 - Use HTTPS for platform requests, validate responses, and redact authorization
   headers and sensitive response fields from errors.
 - Restrict the workflow to the configured repository, branch, issue, and
@@ -131,6 +143,21 @@ The platform writes are not a distributed transaction. The workflow therefore
 uses version checks, idempotent operations, explicit per-target outcomes, and
 read-back verification rather than claiming atomic success.
 
+“Up to 3 attempts” means at most three total attempts for one operation
+(initial attempt plus at most two retries). Retry only the failed, recoverable
+operation; after exhaustion, report each destination's outcome and request
+human intervention.
+
+## Testability
+
+The implementation plan must include focused checks that prove: unrelated
+changes are ignored; missing or ambiguous mappings stop publication; an
+unapproved proposal cannot write; a stale GitHub or Confluence version is not
+overwritten; transient failures stop after three total attempts; repeated or
+concurrent publishing does not duplicate a Jira progress comment; partial
+destination writes are reported accurately; and success is withheld until
+independent read-back confirms content and traceability for every destination.
+
 ## Requirements coverage
 
 | Requirement | Architectural support |
@@ -143,17 +170,15 @@ read-back verification rather than claiming atomic success.
 | NFR-1 | Conflict guard compares expected source and destination versions and refuses stale writes. |
 | NFR-2 | Read-back verifier independently checks every target's content, version, and traceability before success is reported. |
 
-## Decisions requiring Project Owner review
+## Deployment inputs and residual risks
 
-1. Confirm whether pull requests should create proposals immediately and whether
-   publication should run only after merge to the protected branch.
-2. Identify the Project Owner account/group and the authoritative GitHub
-   approval signal.
-3. Approve ownership and format of the source-to-document mapping, including
-   how mapping changes themselves are reviewed.
-4. Choose deterministic/template generation for the initial implementation or
-   approve a specific optional generation service and its data boundary.
-5. Confirm the configured ADSASC Requirements page and the Jira update policy
-   (append-only comments versus any controlled field updates).
-6. Confirm that “up to 3 attempts” means three total attempts per operation if
-   that distinction affects implementation or reporting.
+- Configure the Project Owner account/group and enforce its review through
+  protected-branch rules before enabling publishing. The architecture does not
+  assume a particular person's identity.
+- Validate the final mapping schema and supported source-to-document entries
+  during implementation planning; unknown or ambiguous entries must continue
+  to stop for human review.
+- Confirm Python 3.12 is available in the chosen runner before implementation.
+- Platform writes remain non-atomic. A partial write can leave destinations
+  temporarily inconsistent; per-target reporting, safe retries, and independent
+  read-back are required to detect and recover from that state.

@@ -191,3 +191,27 @@ and KAN-30 before this **awaiting human approval** gate, then independently
 read back those writes. Step 8 remains pending. The P12 blocked status above
 describes the gate before this explicit acceptance, not the current gate.
 
+## P14: Step 7 approval and Step 8 PR-material preparation
+
+**User decision (2026-12-01):** “Approve Step 7 and proceed to Step 8 with
+limitations retained.” The Step 6 findings and Step 7 limitations remain open;
+publisher activation is not authorized.
+
+**Outcome:** Prepared `pr-description.md`, the `[Unreleased]` entry in
+`CHANGELOG.md`, and `release-report.md`; updated this tracker and prompt log.
+Verified the change summary and claims against the branch diff,
+`reviewer-checklist.md`, `validation-report.md`, and
+`documentation-report.md`. No product code was changed. The materials are
+being synchronized as Confluence drafts before the final approval gate; the
+intended PR target is `main` and it must remain unmerged.
+
+**Test evidence:** The existing reports record 85 passing tests on supported
+Python 3.12.10 with `PYTHONPATH=src`, and 85 passing tests on Python 3.14.10
+during Step 6 (outside the declared support range). They also record the initial
+Python 3.12 import failure without `PYTHONPATH` (12 modules could not import;
+three workflow tests passed) followed by the configured passing run. No tests
+were rerun for this preparation phase. Step 6 remains **changes required**;
+FR-4/S4, the candidate-diff gap, proposal-bound Confluence publishing controls,
+and I9 remain unresolved; the publisher stays disabled and live product
+synchronization is not claimed.
+

@@ -58,14 +58,18 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 | 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Done |
 | 5 | Implementation | code and tests | feature branch | implementation summary | Done |
 | 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Outcome accepted to proceed; verdict remains changes required |
-| 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | Confluence draft pages | Verification recorded; awaiting human approval |
-| 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | one page per document | Pending |
+| 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | Confluence draft pages | Approved by Project Owner; Step 6 findings and Step 7 limitations retained |
+| 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | Confluence draft pages | Materials prepared; synchronization and PR creation in progress |
 
 The orchestrator pauses for human approval after each completed step. The
 verifier did not commit, push, or write to external platforms while performing
-verification; the complete Step 7 deliverables are synchronized before this
-approval gate. Step 8 has not started. Accepting the Step 6 outcome permits
-verification, not publisher activation or closure of its findings.
+verification; the complete Step 7 deliverables were synchronized before the
+Project Owner's approval gate. Step 7 is approved, and Step 8 is authorized for
+PR-material preparation only. The Step 8 files remain pre-approval drafts; the orchestrator synchronizes
+them and opens the PR before the final approval gate. The
+Step 6 verdict remains **changes required**; its findings and Step 7 limitations
+are retained. Neither approval authorizes publisher activation or closes any
+blocker.
 
 ## Initial repository layout
 

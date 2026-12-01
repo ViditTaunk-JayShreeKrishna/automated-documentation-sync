@@ -30,15 +30,18 @@ Never modify Claude-DocSync, CLAUDEDS, KAN-31, or any other Jira issue.
    title in ADSASC. Create it under the project home if absent; otherwise fetch
    the latest full content and snapshot token before updating. Write the complete
    document, not a partial replacement. Preserve meaningful tables, code blocks,
-   links, and diagrams. Do not archive/delete existing pages without explicit
-   approval.
+   links, and diagrams. Keep proposed requirements or changes to approved
+   documentation in draft state until the Project Owner explicitly approves the
+   content; only then publish it. Do not archive/delete existing pages without
+   explicit approval.
 3. **Jira.** Add one comment to KAN-30 beginning `Copilot: Step N (<name>) done.`
    Include the short Git commit and the Confluence titles synced. Do not include
    credentials or private environment values.
 4. **Read-back verification.** Independently fetch every pushed file, each
    written Confluence page, and the Jira comment. Verify document content,
-   title, page version, and links/commit identity. Report any missing or partial
-   write as a failure; do not report success until read-back passes.
+   title, page version, approval state, and links/commit identity. Report any
+   missing or partial write as a failure; do not report success until read-back
+   passes.
 
 ## Safety and report
 

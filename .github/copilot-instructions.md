@@ -12,6 +12,8 @@
 - After each step, use the `sync-docs` skill to commit and push the complete
   step deliverables, update the corresponding ADSASC pages, add one KAN-30
   progress comment, then independently read back and verify the writes.
+- Keep pre-approval deliverables as Confluence drafts. Publish them as approved
+  documentation only after the Project Owner explicitly approves that content.
 - Work only in the dedicated repository, Jira KAN-30, and Confluence space
   ADSASC. Never modify Claude-DocSync, CLAUDEDS, KAN-31, or any other issue.
 - Do not delete or overwrite target content unless the user has explicitly

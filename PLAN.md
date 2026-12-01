@@ -57,12 +57,15 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 | 3 | Design review | `design-review.md`, updated architecture | feature branch | one page per document | Done |
 | 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Done |
 | 5 | Implementation | code and tests | feature branch | implementation summary | Done |
-| 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Awaiting approval; changes required |
-| 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | one page per document | Pending |
+| 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Outcome accepted to proceed; verdict remains changes required |
+| 7 | Verify | `validation-report.md`, `documentation-report.md` | local, not committed | not synchronized | Verification recorded; awaiting human approval |
 | 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | one page per document | Pending |
 
-The orchestrator pauses for human approval after each completed step. Every
-step's files, tracker, and prompt-log outcome are synchronized before that gate.
+The orchestrator pauses for human approval after each completed step. The
+verifier did not commit, push, or write to external platforms while performing
+verification; the complete Step 7 deliverables are synchronized before this
+approval gate. Step 8 has not started. Accepting the Step 6 outcome permits
+verification, not publisher activation or closure of its findings.
 
 ## Initial repository layout
 

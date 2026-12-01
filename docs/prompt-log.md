@@ -126,8 +126,8 @@ and managed least-privilege publishing credentials were not verified.
 | 3 Design review | Done |
 | 4 Implementation plan | Done |
 | 5 Implementation | Done |
-| 6 Review | Awaiting approval; changes required |
-| 7 Verify | Pending |
+| 6 Review | Outcome accepted to proceed; changes required remains the verdict |
+| 7 Verify | Verification recorded; awaiting human approval |
 | 8 PR | Pending |
 
 ## P11: Step 5 implementation
@@ -169,4 +169,25 @@ deployment activation were performed.
 findings and mitigations; Step 7 remains blocked. Open issues include the
 proposal-bound Confluence update design, real candidate diffs, deployment
 prerequisites and external workflow verification. Do not enable the publisher.
+
+## P13: Step 6 gate acceptance and Step 7 verification
+
+**User decision:** The Project Owner selected “Approve outcome and proceed to
+Step 7 with findings retained.” Step 6 remains **changes required**; its
+findings are not waived.
+
+**Outcome and evidence:** At the requested HEAD the local Python 3.12.10 suite
+passed 85 tests with `$env:PYTHONPATH='src'; py -3.12 -m unittest discover -s
+tests -v`; compile checks passed. An initial run without `PYTHONPATH` failed
+to import 12 test modules; the configured rerun passed. `validation-report.md`
+and `documentation-report.md` record the checks, failures and limitations.
+Fake-platform read-back tests do not establish live synchronization. The
+proposal-bound Confluence update, candidate diff and I9 deployment checks
+remain open; FR-4/S4 is not complete. No live publisher writes or product
+document synchronization were performed.
+The verifier did not perform commits or external writes; the complete Step 7
+reports and trackers are synchronized by the orchestrator before this
+**awaiting human approval** gate. Step 8 remains pending. The P12 blocked
+status above describes the gate before this explicit acceptance, not the
+current gate.
 

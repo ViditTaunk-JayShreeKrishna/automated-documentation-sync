@@ -126,7 +126,7 @@ and managed least-privilege publishing credentials were not verified.
 | 3 Design review | Done |
 | 4 Implementation plan | Done |
 | 5 Implementation | Done |
-| 6 Review | In progress |
+| 6 Review | Awaiting approval; changes required |
 | 7 Verify | Pending |
 | 8 PR | Pending |
 
@@ -147,4 +147,26 @@ verified. No live platform writes or credential values were used.
 The Project Owner approved moving to Step 6 after requesting a complete
 source/test-suite double-check. Before review began, the full suite passed
 79 tests on Python 3.14.10; source compilation and `git diff --check` passed.
+
+## P12: Step 6 code review
+
+**Outcome:** The structured review evaluated correctness, security, error
+handling, test coverage, clarity, DRY, and dependency safety. Focused changes
+fail closed on untrusted PR code, incomplete Jira pagination, GitHub preflight
+conflicts, transient read-back failures, and Confluence updates without a
+proposal-bound approved-page baseline. These mitigations are not a complete
+publisher: Confluence publication remains blocked, and the proposal workflow
+does not yet produce candidate document edits. The publisher stays disabled.
+
+The expanded test suite passed 85 tests on Python 3.12.10 and Python 3.14.10;
+Python 3.12 source compilation and `git diff --check` passed. A final test
+quality check identified assertions that targeted adapter methods should
+replace checks on mock constructors, and a misleading test name; both were
+corrected before the final Step 6 test run. No live platform writes or
+deployment activation were performed.
+
+**Verdict:** Changes required. Human approval is requested for the review
+findings and mitigations; Step 7 remains blocked. Open issues include the
+proposal-bound Confluence update design, real candidate diffs, deployment
+prerequisites and external workflow verification. Do not enable the publisher.
 

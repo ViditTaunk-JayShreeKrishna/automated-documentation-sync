@@ -139,6 +139,15 @@ class JiraAdapterTests(unittest.TestCase):
         with self.assertRaises(ResponseValidationError):
             JiraAdapter(client, "a@b.test", "token").list_progress_comments()
 
+    def test_incomplete_jira_pagination_fails_closed_before_deduplication(self):
+        from doc_sync.conflicts import ensure_jira_comment_once
+
+        client = FakeClient(response({"total": 1, "comments": []}))
+        adapter = JiraAdapter(client, "a@b.test", "token")
+        with self.assertRaisesRegex(ResponseValidationError, "pagination"):
+            ensure_jira_comment_once(adapter, "a" * 40, "progress")
+        self.assertEqual([call[0] for call in client.calls], ["GET"])
+
 
 class ConfluenceAdapterTests(unittest.TestCase):
     def test_reads_and_updates_only_existing_requirements_page(self):

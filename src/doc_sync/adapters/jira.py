@@ -58,7 +58,9 @@ class JiraAdapter:
                     raise ResponseValidationError("Jira comment is missing required fields")
                 comments.append(JiraComment(str(comment_id), _adf_text(comment["body"])))
             start_at += len(page_comments)
-            if start_at >= total or not page_comments:
+            if not page_comments and start_at < total:
+                raise ResponseValidationError("Jira comments pagination ended before total")
+            if start_at >= total:
                 break
         return tuple(comments)
 

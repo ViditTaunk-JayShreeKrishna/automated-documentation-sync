@@ -57,7 +57,7 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 | 3 | Design review | `design-review.md`, updated architecture | feature branch | one page per document | Done |
 | 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Done |
 | 5 | Implementation | code and tests | feature branch | implementation summary | Done |
-| 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | In progress |
+| 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Awaiting approval; changes required |
 | 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | one page per document | Pending |
 | 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | one page per document | Pending |
 

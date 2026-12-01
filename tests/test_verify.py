@@ -5,7 +5,9 @@ from doc_sync.adapters.confluence import ConfluenceAdapter, PAGE_ID
 from doc_sync.adapters.github import GitHubAdapter
 from doc_sync.adapters.jira import JiraAdapter
 from doc_sync.http import JsonResponse, NotFoundError
+from doc_sync.retry import RetryPolicy, RetryableError
 from doc_sync.verify import ExpectedGitHubFile, ExpectedSync, verify_destinations
+from unittest.mock import patch
 
 
 class FakeClient:
@@ -176,6 +178,32 @@ class VerifyTests(unittest.TestCase):
         )
         self.assertFalse(report.success)
         self.assertEqual(report.destinations[1].verification_status, "not_started")
+
+    def test_transient_readback_retries_only_the_failed_operation(self):
+        github, jira, confluence = adapters(jira_comments=[self.comment])
+        original = jira.list_progress_comments
+        with patch.object(jira, "list_progress_comments", side_effect=[
+            RetryableError("temporary"), RetryableError("temporary"), original()
+        ]) as read:
+            report = verify_destinations(
+                github, jira, confluence, self.expected,
+                retry=RetryPolicy(sleep=lambda _: None),
+            )
+        self.assertTrue(report.success)
+        self.assertEqual(read.call_count, 3)
+        self.assertEqual(len(github._client.calls), 2)
+        self.assertEqual(len(confluence._client.calls), 1)
+
+    def test_exhausted_readback_retries_report_partial(self):
+        github, jira, confluence = adapters(jira_comments=[self.comment])
+        with patch.object(jira, "list_progress_comments", side_effect=RetryableError("temporary")) as read:
+            report = verify_destinations(
+                github, jira, confluence, self.expected,
+                retry=RetryPolicy(sleep=lambda _: None),
+            )
+        self.assertEqual(read.call_count, 3)
+        self.assertFalse(report.success)
+        self.assertIn("3 total attempts", report.destinations[1].detail)
 
 
 if __name__ == "__main__":

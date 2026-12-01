@@ -146,6 +146,18 @@ def _publish(args: argparse.Namespace) -> int:
             details["github"] = str(error)
             break
 
+    if statuses["github"] == "failed":
+        report = SyncReport(
+            args.source,
+            (
+                DestinationResult("github", "failed", "not_started", details["github"]),
+                DestinationResult("jira", "not_started", "not_started", "GitHub preflight failed"),
+                DestinationResult("confluence", "not_started", "not_started", "GitHub preflight failed"),
+            ),
+        )
+        sys.stdout.write(report.to_json() + "\n")
+        return 1
+
     progress = (
         f"Documentation synchronization for {', '.join(sorted(impact.affected_outputs))} "
         f"from source revision {args.source}."
@@ -161,30 +173,21 @@ def _publish(args: argparse.Namespace) -> int:
     confluence_version_message = None
     try:
         page = retry.run(confluence.read_requirements_page)
-        confluence_content = page.content
+        markdown = Path("requirements.md").read_text(encoding="utf-8")
+        confluence_content = markdown_as_confluence_storage(markdown)
         confluence_version = page.version
-        confluence_version_message = page.version_message
-        if "requirements.md" in impact.affected_outputs:
-            markdown = Path("requirements.md").read_text(encoding="utf-8")
-            confluence_content = markdown_as_confluence_storage(markdown)
-            if confluence_content != page.content:
-                confluence_version_message = f"Documentation sync from {args.source}"
-                confluence_version = retry.run(
-                    lambda: confluence.write_requirements_page(
-                        confluence_content,
-                        expected_version=page.version,
-                        source_revision=args.source,
-                    )
-                )
+        # A fresh read is not an approved baseline and cannot prove traceability.
+        # Fail closed until a proposal-bound page version is available.
+        confluence_version_message = f"Documentation sync from {args.source}"
+        if page.content != confluence_content or page.version_message != confluence_version_message:
+            raise ValueError(
+                "Confluence update blocked: no approved proposal-bound page version; "
+                "human intervention required"
+            )
     except Exception as error:
         statuses["confluence"] = "failed"
         details["confluence"] = str(error)
 
-    if not github_expected:
-        github_expected = [
-            ExpectedGitHubFile(path, "", "")
-            for path in sorted(impact.affected_outputs)
-        ]
     expected = ExpectedSync(
         args.source,
         tuple(github_expected),
@@ -199,6 +202,7 @@ def _publish(args: argparse.Namespace) -> int:
         confluence,
         expected,
         write_statuses=statuses,
+        retry=retry,
     )
     if details:
         report = SyncReport(

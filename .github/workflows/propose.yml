@@ -16,10 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check out trusted base implementation and mapping
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
       - name: Check out pull request revision without credentials
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          path: .untrusted-doc-sync
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Python 3.12
@@ -27,12 +33,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Analyze changes and render review-only proposal
+        working-directory: .untrusted-doc-sync
         env:
-          PYTHONPATH: src
+          PYTHONPATH: ${{ github.workspace }}/src
+          TRUSTED_MAPPING: ${{ github.workspace }}/docs/sync-map.yml
           BASE_REVISION: ${{ github.event.pull_request.base.sha }}
           HEAD_REVISION: ${{ github.event.pull_request.head.sha }}
         run: >-
-          python -m doc_sync.cli propose
+          python -P -m doc_sync.cli propose
           --base "$BASE_REVISION"
           --head "$HEAD_REVISION"
+          --mapping "$TRUSTED_MAPPING"
           --output "$GITHUB_STEP_SUMMARY"

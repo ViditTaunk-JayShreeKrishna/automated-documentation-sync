@@ -58,7 +58,7 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 | 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Done |
 | 5 | Implementation | code and tests | feature branch | implementation summary | Done |
 | 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Outcome accepted to proceed; verdict remains changes required |
-| 7 | Verify | `validation-report.md`, `documentation-report.md` | local, not committed | not synchronized | Verification recorded; awaiting human approval |
+| 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | Confluence draft pages | Verification recorded; awaiting human approval |
 | 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | one page per document | Pending |
 
 The orchestrator pauses for human approval after each completed step. The

@@ -184,10 +184,10 @@ and `documentation-report.md` record the checks, failures and limitations.
 Fake-platform read-back tests do not establish live synchronization. The
 proposal-bound Confluence update, candidate diff and I9 deployment checks
 remain open; FR-4/S4 is not complete. No live publisher writes or product
-document synchronization were performed.
-The verifier did not perform commits or external writes; the complete Step 7
-reports and trackers are synchronized by the orchestrator before this
-**awaiting human approval** gate. Step 8 remains pending. The P12 blocked
-status above describes the gate before this explicit acceptance, not the
-current gate.
+document synchronization were performed during verification. The verifier
+did not commit or make external writes; the orchestrator synchronized the
+complete Step 7 reports and trackers to the feature branch, Confluence drafts
+and KAN-30 before this **awaiting human approval** gate, then independently
+read back those writes. Step 8 remains pending. The P12 blocked status above
+describes the gate before this explicit acceptance, not the current gate.
 

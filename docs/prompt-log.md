@@ -103,6 +103,18 @@ deployment prerequisites, blocked conditions, and focused verification needs.
 No implementation work has started.
 
 The Step 4 plan is awaiting Project Owner approval.
+## P10: Step 4 approval and Step 5 implementation
+**User decision:** The Project Owner approved `impl-plan.md` and authorized Step 5.
+Implement I1–I8 in dependency order, keep I9 blocked on external deployment
+prerequisites, do not commit or make live platform writes, and record task/test
+evidence in the plan.
+**Outcome:** Updated the plan status to “Approved by the Project Owner;
+implementation in progress,” marked Step 4 Done and Step 5 In progress, and
+completed I1–I8 in dependency order. The full standard-library unittest suite
+passed (79 tests) using local Python 3.14.10. No credentials were used, no live
+platform writes were made, and no commit was created. I9 remains blocked: Python
+3.12 runner availability, Project Owner identity/protected-branch review rules,
+and managed least-privilege publishing credentials were not verified.
 
 ## Step tracker
 
@@ -112,8 +124,8 @@ The Step 4 plan is awaiting Project Owner approval.
 | 1 Requirements | Done |
 | 2 Architecture | Done |
 | 3 Design review | Done |
-| 4 Implementation plan | Awaiting approval |
-| 5 Implementation | Pending |
+| 4 Implementation plan | Done |
+| 5 Implementation | In progress |
 | 6 Review | Pending |
 | 7 Verify | Pending |
 | 8 PR | Pending |

@@ -2,22 +2,24 @@
 
 ## Status
 
-**PR open — not a release approval.** The Project Owner
-approved Step 7 and authorized Step 8 with Step 6 findings and Step 7
-limitations retained. PR materials were prepared on `feature/KAN-30-doc-sync`
-from starting HEAD `2be897e344e147dccd7d4558017d46292afe1d2d`. The intended PR
-target is `main`; [PR #1](https://github.com/ViditTaunk-JayShreeKrishna/automated-documentation-sync/pull/1)
-is open and remains unmerged. Step 8 documentation is subject to Project Owner
-approval and must remain a Confluence draft until approved.
+**Step 8 documentation approved; PR open — not a release approval.** On
+2026-12-01, the Project Owner approved the PR description, changelog, and
+release report as final documentation. This approval does not waive the Step 6
+findings or Step 7 limitations and does not authorize a production release,
+PR merge, or publisher activation. PR materials were prepared on
+`feature/KAN-30-doc-sync` from starting HEAD
+`2be897e344e147dccd7d4558017d46292afe1d2d`. [PR #1](https://github.com/ViditTaunk-JayShreeKrishna/automated-documentation-sync/pull/1)
+is open to `main` and remains unmerged. The home tracker sync failure remains
+unresolved; complete cross-platform synchronization is not claimed.
 
 ## Scope and included artifacts
 
 This branch delivers the KAN-30 requirements/design records, project governance,
 Python package and workflow scaffolding, impact/proposal/reporting components,
 scoped GitHub/Jira/Confluence adapters, and fake-based test coverage described
-in `pr-description.md`. This release report, the PR description, and the
-unreleased Keep a Changelog entry are preparation artifacts; their presence
-does not signal approval or deployment.
+in `pr-description.md`. The release report, PR description, and unreleased Keep a
+Changelog entry are approved documentation; their presence does not signal a
+production release or deployment.
 
 ## Verification evidence
 
@@ -58,5 +60,5 @@ authorization of Step 8 do not waive findings or approve publisher activation.
 
 **Disposition:** Not ready for production release or publisher activation.
 Keep the publisher disabled. No live product-document synchronization is
-claimed. The documentation and PR artifacts are preparation records, not an
-approval to publish or merge. PR #1 targets `main` and must remain unmerged.
+claimed. Approval of the documentation does not approve a PR merge or
+deployment. PR #1 targets `main` and must remain unmerged.

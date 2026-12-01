@@ -59,19 +59,19 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 | 5 | Implementation | code and tests | feature branch | implementation summary | Done |
 | 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Outcome accepted to proceed; verdict remains changes required |
 | 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | Confluence draft pages | Approved by Project Owner; Step 6 findings and Step 7 limitations retained |
-| 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | Confluence draft pages | PR #1 open; home tracker sync failed; awaiting Project Owner approval |
+| 8 | PR | `pr-description.md`, `CHANGELOG.md`, `release-report.md`, PR (not merged) | feature branch | Approved Step 8 pages; trackers remain drafts | Step 8 docs approved; PR #1 open/unmerged; home tracker sync failed |
 
 The orchestrator pauses for human approval after each completed step. The
 verifier did not commit, push, or write to external platforms while performing
 verification; the complete Step 7 deliverables were synchronized before the
 Project Owner's approval gate. Step 7 is approved, and Step 8 is authorized
-with its limitations retained. The Step 8 files remain pre-approval drafts;
-the orchestrator synchronized the five Step 8 document pages as drafts and
-opened PR #1 to `main`; the PR remains unmerged pending the final approval
-gate. The home tracker update failed validation and remains unchanged; Jira
-records the failure. The Step 6 verdict remains **changes required**; its
-findings and Step 7 limitations are retained. Neither approval authorizes
-publisher activation or closes any blocker.
+with its limitations retained. The Project Owner approved the Step 8 PR
+description, changelog, and release report as final documentation; this does
+not approve production release, merge, or publisher activation. PR #1 remains
+open and unmerged. The home tracker update failed validation and remains
+unchanged; Jira records the failure. The Step 6 verdict remains **changes
+required**; its findings and Step 7 limitations are retained. The home tracker
+sync failure prevents claiming complete cross-platform synchronization.
 
 ## Initial repository layout
 

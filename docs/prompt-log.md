@@ -128,7 +128,7 @@ and managed least-privilege publishing credentials were not verified.
 | 5 Implementation | Done |
 | 6 Review | Outcome accepted to proceed; changes required remains the verdict |
 | 7 Verify | Approved; Step 6 findings and Step 7 limitations retained |
-| 8 PR | PR #1 open to `main` (not merged); awaiting Project Owner approval |
+| 8 PR | Step 8 documents approved; PR #1 open/unmerged; home tracker sync failure remains |
 
 ## P11: Step 5 implementation
 
@@ -218,4 +218,15 @@ were rerun for this preparation phase. Step 6 remains **changes required**;
 FR-4/S4, the candidate-diff gap, proposal-bound Confluence publishing controls,
 and I9 remain unresolved; the publisher stays disabled and live product
 synchronization is not claimed.
+
+## P15: Step 8 documentation approval
+
+**User decision (2026-12-01):** The Project Owner approved the current Step 8
+PR description, changelog, and release report as final documentation.
+
+**Outcome:** This approval permits publishing those three Confluence pages as
+approved documentation; it does not approve a production release, PR merge, or
+publisher activation. PR #1 remains open and unmerged. The ADSASC home tracker
+update failure remains unresolved and was not retried; complete
+cross-platform synchronization must not be claimed.
 

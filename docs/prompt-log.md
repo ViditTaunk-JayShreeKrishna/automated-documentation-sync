@@ -126,7 +126,7 @@ and managed least-privilege publishing credentials were not verified.
 | 3 Design review | Done |
 | 4 Implementation plan | Done |
 | 5 Implementation | Done |
-| 6 Review | Pending |
+| 6 Review | In progress |
 | 7 Verify | Pending |
 | 8 PR | Pending |
 
@@ -144,5 +144,7 @@ because Python 3.12 runner availability, Project Owner identity and
 protected-branch rules, and least-privilege managed credentials have not been
 verified. No live platform writes or credential values were used.
 
-Step 5 implementation is complete. Step 6 code review is the next approved gate.
+The Project Owner approved moving to Step 6 after requesting a complete
+source/test-suite double-check. Before review began, the full suite passed
+79 tests on Python 3.14.10; source compilation and `git diff --check` passed.
 

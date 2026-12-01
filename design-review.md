@@ -1,6 +1,6 @@
 # Design Review: KAN-30 Documentation Synchronization
 
-> Status: Review complete; awaiting Project Owner approval before Step 4.
+> Status: Approved by the Project Owner.
 
 ## Review scope
 
@@ -46,6 +46,6 @@ testability, and scope. No product code was implemented.
 
 ## Conclusion
 
-The accepted findings are incorporated into `architecture.md`. The design is
-ready for Project Owner review; implementation planning remains gated on
-approval of this Step 3 review.
+The accepted findings are incorporated into `architecture.md`. The Project Owner approved this review and the updated architecture.
+Implementation planning may proceed; implementation remains gated on approval
+of `impl-plan.md`.

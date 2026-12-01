@@ -83,7 +83,26 @@ and required testability checks. An atomic cross-platform transaction was
 rejected as neither required nor feasible within the stated scope; partial
 outcomes must instead be reported and independently verified.
 
-The review and updated architecture are awaiting Project Owner approval.
+The review and updated architecture were submitted for Project Owner approval.
+
+## P8: Step 3 design review approval
+
+**User decision:** Approve the Step 3 review and updated architecture, then
+proceed to Step 4.
+
+**Outcome:** The Project Owner approved both Step 3 deliverables. The updated
+architecture and design-review page can be published as approved documents.
+Implementation remains gated on approval of the Step 4 plan.
+
+## P9: Step 4 implementation planning
+
+**Outcome:** The planner translated the approved requirements, architecture,
+and design-review findings into a prioritized dependency-ordered task plan.
+The plan identifies planned files, requirement traceability, dependencies,
+deployment prerequisites, blocked conditions, and focused verification needs.
+No implementation work has started.
+
+The Step 4 plan is awaiting Project Owner approval.
 
 ## Step tracker
 
@@ -92,8 +111,8 @@ The review and updated architecture are awaiting Project Owner approval.
 | 0 Setup | Done |
 | 1 Requirements | Done |
 | 2 Architecture | Done |
-| 3 Design review | Awaiting approval |
-| 4 Implementation plan | Pending |
+| 3 Design review | Done |
+| 4 Implementation plan | Awaiting approval |
 | 5 Implementation | Pending |
 | 6 Review | Pending |
 | 7 Verify | Pending |

@@ -54,8 +54,8 @@ them; `sync-agent` follows `.github/skills/sync-docs/SKILL.md`.
 | 0 | Setup | `PLAN.md`, Copilot agents, orchestrator prompt, sync skill | `main` baseline + feature branch | Home, plan, agents overview | Done |
 | 1 | Requirements | `requirements.md`, `docs/user-story.md` | feature branch | one page per document | Done |
 | 2 | Architecture | `architecture.md`, diagram if useful | feature branch | one page per document | Done |
-| 3 | Design review | `design-review.md`, updated architecture | feature branch | one page per document | Awaiting approval |
-| 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Pending |
+| 3 | Design review | `design-review.md`, updated architecture | feature branch | one page per document | Done |
+| 4 | Implementation plan | `impl-plan.md` | feature branch | one page per document | Awaiting approval |
 | 5 | Implementation | code and tests | feature branch | implementation summary | Pending |
 | 6 | Review | `reviewer-checklist.md`, review fixes | feature branch | one page per document | Pending |
 | 7 | Verify | `validation-report.md`, `documentation-report.md` | feature branch | one page per document | Pending |

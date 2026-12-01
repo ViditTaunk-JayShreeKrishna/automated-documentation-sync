@@ -1,10 +1,10 @@
 # Architecture: KAN-30 Documentation Synchronization
 
-> Status: Reviewed for Step 3; this review and the architecture update await Project Owner approval before Step 4.
+> Status: Approved by the Project Owner after Step 3; implementation is gated on approval of the Step 4 plan.
 
 ## Goals and boundaries
 
-This design proposes a workflow that identifies affected SDLC documentation
+This design defines a workflow that identifies affected SDLC documentation
 when relevant repository artefacts change, prepares a reviewable update, waits
 for Project Owner approval before publishing it, and independently verifies
 GitHub, Jira, and the existing ADSASC Requirements page. The approved
@@ -15,18 +15,20 @@ atomic updates across platforms. The capstone's additional Confluence pages
 mirror SDLC deliverables; they do not expand the product's KAN-30 destination
 scope.
 
-## Recommended technology choices
+## Technology choices and architecture decisions
 
-| Concern | Recommendation | Rationale and status |
+| Concern | Choice | Rationale and status |
 |---|---|---|
-| Event handling and execution | GitHub Actions | Use a read-only pull-request workflow to prepare proposals; publish only from a post-merge workflow on protected `main`. Proposed; branch protection must enforce the configured Project Owner approval. |
-| Orchestration and adapters | Python 3.12 using the standard library for HTTPS/JSON initially | Small, readable integration layer without a runtime framework dependency. Proposed; confirm the runtime against repository and deployment constraints before implementation. |
+| Event handling and execution | GitHub Actions | Use a read-only pull-request workflow to prepare proposals; publish only from a post-merge workflow on protected `main`. Approved direction; branch protection must enforce the configured Project Owner approval. |
+| Orchestration and adapters | Python 3.12 using the standard library for HTTPS/JSON initially | Small, readable integration layer without a runtime framework dependency. Approved direction; confirm Python 3.12 availability in the chosen runner before implementation. |
 | Change and relationship metadata | Version-controlled mapping file, such as `docs/sync-map.yml` | Keeps source-to-document relationships reviewable with code and makes unknown mappings detectable. Mapping changes use the same Project Owner approval gate as other documentation changes. |
 | Platform integration | GitHub, Jira KAN-30, and the existing ADSASC Requirements page (page `4882433`) over HTTPS | Uses only the destinations named by KAN-30; avoid adding an unrequested datastore or intermediary service. Jira updates are append-only progress comments; do not change issue status or replace its description. |
 | Durable state | Git history, platform versions, and workflow run metadata | These are already required records. No separate database is justified for the stated scope. |
 | Proposal generation | Deterministic transformations/templates for the initial implementation | Produces reviewable proposals without introducing an unapproved generation service or allowing uncertain content to be guessed. Any future service requires a separately approved scope and data boundary. |
 
-These are recommendations, not approved implementation decisions.
+The Project Owner approved this design direction after the Step 3 review.
+Implementation remains gated on approval of `impl-plan.md`; deployment-specific
+inputs are listed below.
 
 ## Components and responsibilities
 

@@ -128,7 +128,7 @@ and managed least-privilege publishing credentials were not verified.
 | 5 Implementation | Done |
 | 6 Review | Outcome accepted to proceed; changes required remains the verdict |
 | 7 Verify | Approved; Step 6 findings and Step 7 limitations retained |
-| 8 PR | Step 8 documents approved; PR #1 open/unmerged; home tracker sync failure remains |
+| 8 PR | Completed; approved documents published; PR #1 open/unmerged; home tracker sync failed |
 
 ## P11: Step 5 implementation
 
@@ -225,8 +225,9 @@ synchronization is not claimed.
 PR description, changelog, and release report as final documentation.
 
 **Outcome:** This approval permits publishing those three Confluence pages as
-approved documentation; it does not approve a production release, PR merge, or
+approved documentation; the pages were published. All eight SDLC steps are
+complete, but this does not approve a production release, PR merge, or
 publisher activation. PR #1 remains open and unmerged. The ADSASC home tracker
-update failure remains unresolved and was not retried; complete
+update failure remains unresolved and was not retried, so complete
 cross-platform synchronization must not be claimed.
 
